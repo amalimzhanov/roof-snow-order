@@ -1,50 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Заявка на уборку снега и диагностику кровли</title>
-  <style>
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0b1320;color:#f1f5f9;margin:0;padding:20px}
-    .card{max-width:560px;margin:0 auto;background:#162235;border:1px solid #2b3f5e;border-radius:14px;padding:22px}
-    h1{margin:0 0 8px;font-size:22px}
-    p{color:#94a3b8;font-size:14px;margin:0 0 16px}
-    label{display:block;font-size:13px;margin:12px 0 5px;color:#cbd5e1}
-    input,select,textarea{width:100%;box-sizing:border-box;background:#0b1320;color:#fff;border:1px solid #3b5275;border-radius:10px;padding:10px 12px;font-size:14px}
-    button{margin-top:16px;width:100%;background:#16a34a;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KontrolKrovli: чистка крыш от снега и ремонт кровли в Астане</title>
+<meta name="description" content="Чистка крыш от снега и наледи, диагностика Изотестом, ремонт и монтаж мягкой кровли в Астане. Заявка в WhatsApp.">
+<meta property="og:title" content="Чистка крыш от снега в Астане, KontrolKrovli">
+<meta property="og:description" content="600–1 000 ₸ за м². Фотоотчёт до и после, договор и АВР.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f3f5f9;color:#0f1b2d}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.hero{background:#0d1b33;color:#fff;padding:18px 0 32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:32px}
+.logo{font-weight:800;font-size:19px}.logo b{color:#fb923c}
+.call{color:#fff;text-decoration:none;border:1px solid #3a4d72;border-radius:12px;padding:9px 14px;font-weight:700;white-space:nowrap}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.02em}
+.hero p{color:#c3cee3;margin:14px 0}
+.price{display:inline-block;background:#172a4a;border-radius:12px;padding:10px 14px;font-weight:800;font-size:19px}
+.btn{display:flex;width:100%;justify-content:center;align-items:center;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:#ea580c;color:#fff;font:800 17px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+h2{font-size:21px;margin:28px 0 12px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.08);margin-bottom:10px}
+.card h3{font-size:17px}.card p{color:#56637a;font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin-top:12px}
+input,select{display:block;width:100%;margin-top:5px;min-height:50px;padding:10px 14px;border:1px solid #d5dbe6;border-radius:12px;background:#f8f9fc;color:inherit;font:16px inherit;font-family:inherit}
+#calc:not(:empty){margin-top:12px;background:#fff4ec;border-radius:12px;padding:12px 14px;font-weight:700}
+#err{color:#b91c1c;font-size:14px;min-height:20px;margin-top:8px}
+.wa{background:#159a6e;margin-top:4px}
+footer{color:#667389;font-size:13px;text-align:center;padding:24px 16px 36px}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>Заявка на уборку снега и кровлю</h1>
-    <p>Оставьте данные объекта — расчёт и выезд согласуем в WhatsApp.</p>
-    <label>Услуга</label>
-    <select id="service">
-      <option>Очистка кровли от снега и наледи</option>
-      <option>Диагностика протечек (Изотест 2.0)</option>
-      <option>Локальный ремонт мягкой кровли</option>
-    </select>
-    <label>Объект / адрес</label>
-    <input id="addr" placeholder="ЖК / БЦ / склад, улица" />
-    <label>Примерная площадь, м²</label>
-    <input id="area" type="number" placeholder="Например, 500" />
-    <label>Ваш телефон / имя</label>
-    <input id="contact" placeholder="Имя и номер для связи" />
-    <label>Комментарий</label>
-    <textarea id="note" rows="2" placeholder="Высота, доступ на крышу, сроки"></textarea>
-    <button onclick="sendOrder()">Отправить заявку в WhatsApp</button>
-  </div>
-  <script>
-    const WA_PHONE = '77778079437';
-    function sendOrder(){
-      const s=document.getElementById('service').value;
-      const a=document.getElementById('addr').value.trim()||'не указан';
-      const m=document.getElementById('area').value.trim()||'не указана';
-      const c=document.getElementById('contact').value.trim()||'не указан';
-      const n=document.getElementById('note').value.trim();
-      const text=encodeURIComponent(`Заявка с сайта:\nУслуга: ${s}\nОбъект: ${a}\nПлощадь: ${m} м²\nКонтакт: ${c}${n?`\nКомментарий: ${n}`:''}`);
-      window.open(`https://wa.me/${WA_PHONE}?text=${text}`,'_blank');
-    }
-  </script>
+<header class="hero"><div class="wrap">
+  <div class="top"><div class="logo">Kontrol<b>Krovli</b></div><a class="call" href="tel:+77778079437">Позвонить</a></div>
+  <h1>Чистка крыш от снега и наледи в Астане</h1>
+  <p>Убираем бережно, без ломов и металлических лопат, чтобы не повредить кровлю. Фотоотчёт до и после, договор и АВР.</p>
+  <div class="price">600–1 000 ₸ за м²</div>
+  <a class="btn" href="#order">Оставить заявку</a>
+</div></header>
+<main class="wrap">
+  <h2>Что делаем</h2>
+  <div class="card"><h3>Чистка снега и наледи</h3><p>ЖК, бизнес-центры, склады, частные дома.</p></div>
+  <div class="card"><h3>Диагностика «Изотест»</h3><p>Инструментальная проверка кровли дефектоскопом: находим место протечки.</p></div>
+  <div class="card"><h3>Ремонт мягкой кровли</h3><p>Латочный и текущий ремонт.</p></div>
+  <div class="card"><h3>Демонтаж и монтаж</h3><p>Полная замена мягкой кровли.</p></div>
+
+  <h2 id="order">Заявка</h2>
+  <form class="card" id="f" novalidate>
+    <label>Что нужно
+      <select id="service"><option>Чистка снега и наледи</option><option>Диагностика «Изотест»</option><option>Латочный или текущий ремонт</option><option>Демонтаж и монтаж кровли</option></select></label>
+    <label>Имя<input id="name" autocomplete="name"></label>
+    <label>Телефон<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+    <label>Адрес или ЖК<input id="addr"></label>
+    <label>Площадь, м² (если знаете)<input id="area" type="number" inputmode="numeric" min="0"></label>
+    <p id="calc" aria-live="polite"></p>
+    <p id="err" role="alert"></p>
+    <button class="btn wa" type="submit">Отправить в WhatsApp</button>
+  </form>
+</main>
+<footer>ТОО «KontrolKrovli», БИН 250840009697<br>г. Астана, ул. Сарайшык, 5/1, офис 336<br>+7 777 807 94 37, kontrolkrovli@gmail.com</footer>
+<script>
+function calc() {
+  var a = Number(document.getElementById('area').value);
+  var snow = document.getElementById('service').selectedIndex === 0;
+  var n = function (x) { return Math.round(x).toLocaleString('ru-RU'); };
+  document.getElementById('calc').textContent = snow && a > 0 ? 'Примерно: ' + n(a * 600) + ' – ' + n(a * 1000) + ' ₸. Точную цену назовём после фото или осмотра.' : '';
+}
+document.getElementById('area').addEventListener('input', calc);
+document.getElementById('service').addEventListener('change', calc);
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var err = document.getElementById('err');
+  if (v('phone').replace(/\D/g, '').length < 10) { err.textContent = 'Укажите номер телефона полностью'; return; }
+  err.textContent = '';
+  var text = ['Заявка с сайта', 'Услуга: ' + v('service'), 'Имя: ' + (v('name') || 'не указано'), 'Телефон: ' + v('phone'),
+    'Адрес: ' + (v('addr') || 'не указан'), v('area') ? 'Площадь: ' + v('area') + ' м²' : ''].filter(Boolean).join('\n');
+  location.href = 'https://wa.me/77778079437?text=' + encodeURIComponent(text);
+});
+</script>
 </body>
 </html>
