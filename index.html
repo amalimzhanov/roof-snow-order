@@ -3,82 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KontrolKrovli: чистка крыш от снега и ремонт кровли в Астане</title>
-<meta name="description" content="Чистка крыш от снега и наледи, диагностика Изотестом, ремонт и монтаж мягкой кровли в Астане. Заявка в WhatsApp.">
+<title>KontrolKrovli: чистка крыш от снега и наледи в Астане</title>
+<meta name="description" content="Чистка крыш от снега и наледи в Астане, диагностика «Изотест», ремонт и монтаж мягкой кровли. Заявка в WhatsApp.">
 <meta property="og:title" content="Чистка крыш от снега в Астане, KontrolKrovli">
 <meta property="og:description" content="600–1 000 ₸ за м². Фотоотчёт до и после, договор и АВР.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f3f5f9;color:#0f1b2d}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px}
-.hero{background:#0d1b33;color:#fff;padding:18px 0 32px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:32px}
-.logo{font-weight:800;font-size:19px}.logo b{color:#fb923c}
-.call{color:#fff;text-decoration:none;border:1px solid #3a4d72;border-radius:12px;padding:9px 14px;font-weight:700;white-space:nowrap}
-h1{font-size:32px;line-height:1.15;letter-spacing:-.02em}
-.hero p{color:#c3cee3;margin:14px 0}
-.price{display:inline-block;background:#172a4a;border-radius:12px;padding:10px 14px;font-weight:800;font-size:19px}
-.btn{display:flex;width:100%;justify-content:center;align-items:center;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:#ea580c;color:#fff;font:800 17px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
-h2{font-size:21px;margin:28px 0 12px}
-.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.08);margin-bottom:10px}
-.card h3{font-size:17px}.card p{color:#56637a;font-size:15px}
-label{display:block;font-weight:600;font-size:14px;margin-top:12px}
-input,select{display:block;width:100%;margin-top:5px;min-height:50px;padding:10px 14px;border:1px solid #d5dbe6;border-radius:12px;background:#f8f9fc;color:inherit;font:16px inherit;font-family:inherit}
-#calc:not(:empty){margin-top:12px;background:#fff4ec;border-radius:12px;padding:12px 14px;font-weight:700}
-#err{color:#b91c1c;font-size:14px;min-height:20px;margin-top:8px}
-.wa{background:#159a6e;margin-top:4px}
-footer{color:#667389;font-size:13px;text-align:center;padding:24px 16px 36px}
+body{font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#020617;color:#e2e8f0;padding-bottom:84px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.bar{background:#ee7a30;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:10px 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(2,6,23,.94);border-bottom:1px solid #1e293b;padding:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f59e42,#dc4c2c);display:flex;align-items:center;justify-content:center}
+.logo{font-weight:900;font-size:18px;color:#fff;line-height:1.1}.logo b{color:#f08a3c}
+.city{font-size:11px;color:#7c8aa5;letter-spacing:.08em}
+.tel{color:#fff;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}
+.hero{padding:30px 0 8px}
+.tag{display:inline-block;border:1px solid #1e3a5f;background:#0b1730;color:#9cc7f5;border-radius:99px;padding:6px 14px;font-size:13px}
+h1{font-size:36px;line-height:1.12;letter-spacing:-.025em;font-weight:900;color:#fff;margin:18px 0 14px}
+h1 span{color:#f59a2e;background:linear-gradient(90deg,#f0742c,#fbbf24);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{color:#cbd5e1;font-size:17px}
+.price{display:inline-block;margin-top:16px;border:1px solid #7c3f16;background:#1c120c;color:#fdba74;border-radius:14px;padding:10px 16px;font-weight:800;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.card{background:#0b1224;border:1px solid #1e293b;border-radius:18px;padding:16px}
+.card h3{font-size:15px;color:#fff;margin-bottom:4px}.card p{color:#8b99b4;font-size:13.5px}
+.over{color:#f08a3c;font-size:12px;font-weight:700;letter-spacing:.2em;text-align:center;margin-top:42px}
+h2{font-size:26px;line-height:1.2;font-weight:900;color:#fff;text-align:center;margin:8px 0 18px}
+.btn{display:flex;width:100%;justify-content:center;align-items:center;min-height:56px;border:0;border-radius:14px;background:#ee7a30;color:#fff;font-weight:800;font-size:17px;font-family:inherit;text-decoration:none;cursor:pointer;margin-top:18px}
+label{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;margin-top:14px}
+input,select{display:block;width:100%;margin-top:6px;min-height:52px;padding:10px 14px;border:1px solid #233150;border-radius:12px;background:#020617;color:#fff;font-size:16px;font-family:inherit}
+input[type=range]{border:0;padding:0;min-height:36px;accent-color:#ee7a30;background:transparent}
+.sum{margin-top:12px;border-top:1px solid #1e293b;padding-top:14px}
+.sum small{color:#8b99b4;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+#total{font-size:30px;font-weight:900;color:#fff;margin-top:4px}
+#err{color:#f87171;font-size:14px;min-height:20px;margin-top:8px}
+.step{display:flex;gap:14px;margin-bottom:10px}
+.step i{font-style:normal;font-weight:900;color:#f08a3c;font-size:20px}
+footer{border-top:1px solid #1e293b;margin-top:36px;padding:22px 16px;text-align:center;color:#7c8aa5;font-size:13px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#0b1224;border-top:1px solid #1e293b;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:6}
+.dock a{flex:1;max-width:320px;text-align:center;border-radius:12px;padding:13px;font-weight:800;color:#fff;text-decoration:none}
+.dock .c{background:#1e293b}.dock .w{background:#159a6e}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="top"><div class="logo">Kontrol<b>Krovli</b></div><a class="call" href="tel:+77778079437">Позвонить</a></div>
-  <h1>Чистка крыш от снега и наледи в Астане</h1>
-  <p>Убираем бережно, без ломов и металлических лопат, чтобы не повредить кровлю. Фотоотчёт до и после, договор и АВР.</p>
-  <div class="price">600–1 000 ₸ за м²</div>
-  <a class="btn" href="#order">Оставить заявку</a>
+<div class="bar">❄ Чистим крыши от снега и наледи в Астане</div>
+<header><div class="wrap top">
+  <div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg></div>
+    <div><div class="logo">KONTROL<b>KROVLI</b></div><div class="city">АСТАНА</div></div></div>
+  <a class="tel" href="tel:+77778079437">+7 777 807 94 37</a>
 </div></header>
 <main class="wrap">
-  <h2>Что делаем</h2>
-  <div class="card"><h3>Чистка снега и наледи</h3><p>ЖК, бизнес-центры, склады, частные дома.</p></div>
-  <div class="card"><h3>Диагностика «Изотест»</h3><p>Инструментальная проверка кровли дефектоскопом: находим место протечки.</p></div>
-  <div class="card"><h3>Ремонт мягкой кровли</h3><p>Латочный и текущий ремонт.</p></div>
-  <div class="card"><h3>Демонтаж и монтаж</h3><p>Полная замена мягкой кровли.</p></div>
+  <section class="hero">
+    <span class="tag">Кровельная компания в Астане</span>
+    <h1>Профессиональная <span>очистка крыш от снега и наледи</span> в Астане</h1>
+    <p class="lead">Снимаем снеговую нагрузку бережно, чтобы не пробить и не порезать кровлю: ПВХ-мембрану, наплавляемую и скатную.</p>
+    <div class="price">600–1 000 ₸ за м²</div>
+    <a class="btn" href="#order">Рассчитать и оставить заявку</a>
+    <div class="grid">
+      <div class="card"><h3>Бережный инвентарь</h3><p>Без ломов и металлических лопат.</p></div>
+      <div class="card"><h3>Фото до и после</h3><p>Отправляем отчёт в WhatsApp.</p></div>
+      <div class="card"><h3>Документы</h3><p>Договор, АВР и ЭСФ для ТОО, ОСИ и ИП.</p></div>
+      <div class="card"><h3>Кровельщики</h3><p>Работают люди, которые знают устройство кровли.</p></div>
+    </div>
+  </section>
 
-  <h2 id="order">Заявка</h2>
+  <p class="over">УСЛУГИ</p>
+  <h2>Не только снег</h2>
+  <div class="grid">
+    <div class="card"><h3>Диагностика «Изотест»</h3><p>Дефектоскопом находим место протечки.</p></div>
+    <div class="card"><h3>Латочный ремонт</h3><p>Устраняем повреждения мягкой кровли.</p></div>
+    <div class="card"><h3>Текущий ремонт</h3><p>Поддерживаем кровлю в порядке.</p></div>
+    <div class="card"><h3>Демонтаж и монтаж</h3><p>Полная замена мягкой кровли.</p></div>
+  </div>
+
+  <p class="over" id="order">РАСЧЁТ И ЗАЯВКА</p>
+  <h2>Узнайте примерную цену</h2>
   <form class="card" id="f" novalidate>
     <label>Что нужно
       <select id="service"><option>Чистка снега и наледи</option><option>Диагностика «Изотест»</option><option>Латочный или текущий ремонт</option><option>Демонтаж и монтаж кровли</option></select></label>
-    <label>Имя<input id="name" autocomplete="name"></label>
+    <div id="calcbox">
+      <label>Площадь крыши, м²<input id="area" type="number" inputmode="numeric" min="0" value="400"></label>
+      <input id="range" type="range" min="50" max="5000" step="50" value="400" aria-label="Площадь крыши">
+      <div class="sum"><small>Предварительный расчёт</small><div id="total" aria-live="polite"></div><p style="color:#8b99b4;font-size:13px">Точную цену назовём после фото или осмотра.</p></div>
+    </div>
     <label>Телефон<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
     <label>Адрес или ЖК<input id="addr"></label>
-    <label>Площадь, м² (если знаете)<input id="area" type="number" inputmode="numeric" min="0"></label>
-    <p id="calc" aria-live="polite"></p>
+    <label>Имя<input id="name" autocomplete="name"></label>
     <p id="err" role="alert"></p>
-    <button class="btn wa" type="submit">Отправить в WhatsApp</button>
+    <button class="btn" type="submit" style="margin-top:4px">Отправить заявку в WhatsApp</button>
   </form>
+
+  <p class="over">КАК РАБОТАЕМ</p>
+  <h2>4 шага до чистой крыши</h2>
+  <div class="card step"><i>01</i><div><h3>Заявка</h3><p>Оставляете телефон и адрес.</p></div></div>
+  <div class="card step"><i>02</i><div><h3>Оценка</h3><p>Смотрим по фото или выезжаем, называем точную цену.</p></div></div>
+  <div class="card step"><i>03</i><div><h3>Очистка</h3><p>Чистим крышу и присылаем фото до и после.</p></div></div>
+  <div class="card step"><i>04</i><div><h3>Оплата и АВР</h3><p>Принимаете работу, подписываем документы.</p></div></div>
 </main>
 <footer>ТОО «KontrolKrovli», БИН 250840009697<br>г. Астана, ул. Сарайшык, 5/1, офис 336<br>+7 777 807 94 37, kontrolkrovli@gmail.com</footer>
+<div class="dock"><a class="c" href="tel:+77778079437">Позвонить</a><a class="w" href="https://wa.me/77778079437">WhatsApp</a></div>
 <script>
+var $ = function (id) { return document.getElementById(id); };
+var fmt = function (x) { return Math.round(x).toLocaleString('ru-RU'); };
+function isSnow() { return $('service').selectedIndex === 0; }
 function calc() {
-  var a = Number(document.getElementById('area').value);
-  var snow = document.getElementById('service').selectedIndex === 0;
-  var n = function (x) { return Math.round(x).toLocaleString('ru-RU'); };
-  document.getElementById('calc').textContent = snow && a > 0 ? 'Примерно: ' + n(a * 600) + ' – ' + n(a * 1000) + ' ₸. Точную цену назовём после фото или осмотра.' : '';
+  $('calcbox').hidden = !isSnow();
+  var a = Number($('area').value);
+  $('total').textContent = a > 0 ? fmt(a * 600) + ' – ' + fmt(a * 1000) + ' ₸' : '—';
 }
-document.getElementById('area').addEventListener('input', calc);
-document.getElementById('service').addEventListener('change', calc);
-document.getElementById('f').addEventListener('submit', function (e) {
+$('area').addEventListener('input', function () { $('range').value = $('area').value; calc(); });
+$('range').addEventListener('input', function () { $('area').value = $('range').value; calc(); });
+$('service').addEventListener('change', calc);
+$('f').addEventListener('submit', function (e) {
   e.preventDefault();
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  var err = document.getElementById('err');
-  if (v('phone').replace(/\D/g, '').length < 10) { err.textContent = 'Укажите номер телефона полностью'; return; }
-  err.textContent = '';
+  var v = function (id) { return $(id).value.trim(); };
+  if (v('phone').replace(/\D/g, '').length < 10) { $('err').textContent = 'Укажите номер телефона полностью'; $('phone').focus(); return; }
+  $('err').textContent = '';
   var text = ['Заявка с сайта', 'Услуга: ' + v('service'), 'Имя: ' + (v('name') || 'не указано'), 'Телефон: ' + v('phone'),
-    'Адрес: ' + (v('addr') || 'не указан'), v('area') ? 'Площадь: ' + v('area') + ' м²' : ''].filter(Boolean).join('\n');
+    'Адрес: ' + (v('addr') || 'не указан'), isSnow() && v('area') ? 'Площадь: ' + v('area') + ' м²' : ''].filter(Boolean).join('\n');
   location.href = 'https://wa.me/77778079437?text=' + encodeURIComponent(text);
 });
+calc();
 </script>
 </body>
 </html>
