@@ -78,6 +78,18 @@ footer{border-top:1px solid #1e293b;margin-top:36px;padding:22px 16px;text-align
     <div class="card"><h3>Демонтаж и монтаж</h3><p>Полная замена мягкой кровли.</p></div>
   </div>
 
+  <p class="over">ЦЕНЫ НА ДИАГНОСТИКУ</p>
+  <h2>Чем больше площадь, тем дешевле метр</h2>
+  <div class="card">
+    <table style="width:100%;border-collapse:collapse;font-size:15px">
+      <tr><td>до 200 м²</td><td align="right"><b>от 1 000 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">201–500 м²</td><td align="right"><b>от 800 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">501–1 000 м²</td><td align="right"><b>от 500 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">1 001–2 000 м²</td><td align="right"><b>от 400 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">свыше 2 000 м²</td><td align="right"><b>от 200 ₸/м²</b></td></tr>
+    </table>
+  </div>
+
   <p class="over" id="order">РАСЧЁТ И ЗАЯВКА</p>
   <h2>Узнайте примерную цену</h2>
   <form class="card" id="f" novalidate>
@@ -86,7 +98,7 @@ footer{border-top:1px solid #1e293b;margin-top:36px;padding:22px 16px;text-align
     <div id="calcbox">
       <label>Площадь крыши, м²<input id="area" type="number" inputmode="numeric" min="0" value="400"></label>
       <input id="range" type="range" min="50" max="5000" step="50" value="400" aria-label="Площадь крыши">
-      <div class="sum"><small>Предварительный расчёт</small><div id="total" aria-live="polite"></div><p style="color:#8b99b4;font-size:13px">Точную цену назовём после фото или осмотра.</p></div>
+      <div class="sum"><small>Предварительный расчёт</small><div id="total" aria-live="polite"></div><p id="rate" style="color:#fdba74;font-size:14px"></p><p style="color:#8b99b4;font-size:13px">Точную цену назовём после фото или осмотра.</p></div>
     </div>
     <label>Телефон<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
     <label>Адрес или ЖК<input id="addr"></label>
@@ -108,10 +120,16 @@ footer{border-top:1px solid #1e293b;margin-top:36px;padding:22px 16px;text-align
 var $ = function (id) { return document.getElementById(id); };
 var fmt = function (x) { return Math.round(x).toLocaleString('ru-RU'); };
 function isSnow() { return $('service').selectedIndex === 0; }
+function isDiag() { return $('service').selectedIndex === 1; }
+function diagRate(a) { return a <= 200 ? 1000 : a <= 500 ? 800 : a <= 1000 ? 500 : a <= 2000 ? 400 : 200; }
 function calc() {
-  $('calcbox').hidden = !isSnow();
+  $('calcbox').hidden = !(isSnow() || isDiag());
   var a = Number($('area').value);
-  $('total').textContent = a > 0 ? fmt(a * 600) + ' – ' + fmt(a * 1000) + ' ₸' : '—';
+  var total = '—', rate = '';
+  if (a > 0 && isSnow()) { total = fmt(a * 600) + ' – ' + fmt(a * 1000) + ' ₸'; rate = 'Снег: 600–1 000 ₸ за м²'; }
+  if (a > 0 && isDiag()) { total = 'от ' + fmt(a * diagRate(a)) + ' ₸'; rate = 'Диагностика: от ' + fmt(diagRate(a)) + ' ₸ за м²'; }
+  $('total').textContent = total;
+  $('rate').textContent = rate;
 }
 $('area').addEventListener('input', function () { $('range').value = $('area').value; calc(); });
 $('range').addEventListener('input', function () { $('area').value = $('range').value; calc(); });
@@ -122,7 +140,7 @@ $('f').addEventListener('submit', function (e) {
   if (v('phone').replace(/\D/g, '').length < 10) { $('err').textContent = 'Укажите номер телефона полностью'; $('phone').focus(); return; }
   $('err').textContent = '';
   var text = ['Заявка с сайта', 'Услуга: ' + v('service'), 'Имя: ' + (v('name') || 'не указано'), 'Телефон: ' + v('phone'),
-    'Адрес: ' + (v('addr') || 'не указан'), isSnow() && v('area') ? 'Площадь: ' + v('area') + ' м²' : ''].filter(Boolean).join('\n');
+    'Адрес: ' + (v('addr') || 'не указан'), (isSnow() || isDiag()) && v('area') ? 'Площадь: ' + v('area') + ' м²' : ''].filter(Boolean).join('\n');
   location.href = 'https://wa.me/77778079437?text=' + encodeURIComponent(text);
 });
 calc();
