@@ -82,11 +82,11 @@ footer{border-top:1px solid #1e293b;margin-top:36px;padding:22px 16px;text-align
   <h2>Чем больше площадь, тем дешевле метр</h2>
   <div class="card">
     <table style="width:100%;border-collapse:collapse;font-size:15px">
-      <tr><td>до 200 м²</td><td align="right"><b>от 1 000 ₸/м²</b></td></tr>
-      <tr><td style="padding-top:8px">201–500 м²</td><td align="right"><b>от 800 ₸/м²</b></td></tr>
-      <tr><td style="padding-top:8px">501–1 000 м²</td><td align="right"><b>от 500 ₸/м²</b></td></tr>
-      <tr><td style="padding-top:8px">1 001–2 000 м²</td><td align="right"><b>от 400 ₸/м²</b></td></tr>
-      <tr><td style="padding-top:8px">свыше 2 000 м²</td><td align="right"><b>от 200 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">первые 200 м²</td><td align="right" style="white-space:nowrap;padding:8px 0 0 8px"><b>от 1 000 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">следующие 300 м² (до 500)</td><td align="right" style="white-space:nowrap;padding:8px 0 0 8px"><b>от 800 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">следующие 500 м² (до 1 000)</td><td align="right" style="white-space:nowrap;padding:8px 0 0 8px"><b>от 500 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">следующие 1 000 м² (до 2 000)</td><td align="right" style="white-space:nowrap;padding:8px 0 0 8px"><b>от 400 ₸/м²</b></td></tr>
+      <tr><td style="padding-top:8px">всё свыше 2 000 м²</td><td align="right" style="white-space:nowrap;padding:8px 0 0 8px"><b>от 200 ₸/м²</b></td></tr>
     </table>
   </div>
 
@@ -117,17 +117,24 @@ footer{border-top:1px solid #1e293b;margin-top:36px;padding:22px 16px;text-align
 <footer>ТОО «KontrolKrovli», БИН 250840009697<br>г. Астана, ул. Сарайшык, 5/1, офис 336<br>+7 777 807 94 37, kontrolkrovli@gmail.com</footer>
 <div class="dock"><a class="c" href="tel:+77778079437">Позвонить</a><a class="w" href="https://wa.me/77778079437">WhatsApp</a></div>
 <script>
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycby5knuML0oWPzHYtR611jS-miEarlvTx0SyEXAgkFCUVobUCSx15O_7IdUSdD0cY9Sb/exec';
 var $ = function (id) { return document.getElementById(id); };
 var fmt = function (x) { return Math.round(x).toLocaleString('ru-RU'); };
 function isSnow() { return $('service').selectedIndex === 0; }
 function isDiag() { return $('service').selectedIndex === 1; }
-function diagRate(a) { return a <= 200 ? 1000 : a <= 500 ? 800 : a <= 1000 ? 500 : a <= 2000 ? 400 : 200; }
+function diagTotal(a) {
+  var sum = 0, from = 0;
+  [[200, 1000], [500, 800], [1000, 500], [2000, 400], [Infinity, 200]].forEach(function (t) {
+    if (a > from) { sum += (Math.min(a, t[0]) - from) * t[1]; from = t[0]; }
+  });
+  return sum;
+}
 function calc() {
   $('calcbox').hidden = !(isSnow() || isDiag());
   var a = Number($('area').value);
   var total = '—', rate = '';
   if (a > 0 && isSnow()) { total = fmt(a * 600) + ' – ' + fmt(a * 1000) + ' ₸'; rate = 'Снег: 600–1 000 ₸ за м²'; }
-  if (a > 0 && isDiag()) { total = 'от ' + fmt(a * diagRate(a)) + ' ₸'; rate = 'Диагностика: от ' + fmt(diagRate(a)) + ' ₸ за м²'; }
+  if (a > 0 && isDiag()) { total = 'от ' + fmt(diagTotal(a)) + ' ₸'; rate = 'Диагностика: в среднем от ' + fmt(diagTotal(a) / a) + ' ₸ за м²'; }
   $('total').textContent = total;
   $('rate').textContent = rate;
 }
@@ -141,6 +148,11 @@ $('f').addEventListener('submit', function (e) {
   $('err').textContent = '';
   var text = ['Заявка с сайта', 'Услуга: ' + v('service'), 'Имя: ' + (v('name') || 'не указано'), 'Телефон: ' + v('phone'),
     'Адрес: ' + (v('addr') || 'не указан'), (isSnow() || isDiag()) && v('area') ? 'Площадь: ' + v('area') + ' м²' : ''].filter(Boolean).join('\n');
+  try {
+    fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({
+      service: v('service'), name: v('name'), phone: v('phone'), address: v('addr'),
+      area: (isSnow() || isDiag()) ? v('area') : '' }) }).catch(function () {});
+  } catch (x) {}
   location.href = 'https://wa.me/77778079437?text=' + encodeURIComponent(text);
 });
 calc();
